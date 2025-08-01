@@ -1,0 +1,50 @@
+{
+  "name": "weather-app",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "NODE_ENV=development electron .",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win",
+    "build:mac": "electron-builder --mac",
+    "build:linux": "electron-builder --linux",
+    "dist": "npm run build:win && npm run build:mac"
+  },
+  "keywords": [
+    "weather",
+    "electron",
+    "desktop"
+  ],
+  "author": "Weather App Developer",
+  "license": "MIT",
+  "description": "一个简单的桌面天气查询应用",
+  "build": {
+    "appId": "com.example.weather-app",
+    "productName": "天气查询",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "src/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.weather"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "linux": {
+      "target": "AppImage",
+      "category": "Utility"
+    }
+  },
+  "devDependencies": {
+    "electron": "^37.2.5",
+    "electron-builder": "^26.0.12"
+  }
+}

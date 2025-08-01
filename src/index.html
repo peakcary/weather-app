@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天气查询</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🌤️ 天气查询</h1>
+        </header>
+        
+        <main class="main">
+            <div class="search-section">
+                <div class="input-group">
+                    <input type="text" id="cityInput" placeholder="请输入城市名称" class="city-input">
+                    <button id="searchBtn" class="search-btn">查询</button>
+                </div>
+            </div>
+            
+            <div class="weather-display" id="weatherDisplay">
+                <div class="weather-card">
+                    <div class="city-name" id="cityName">请输入城市名称查询天气</div>
+                    <div class="weather-info">
+                        <div class="temperature" id="temperature">--°C</div>
+                        <div class="weather-desc" id="weatherDesc">--</div>
+                    </div>
+                    <div class="weather-details">
+                        <div class="detail-item">
+                            <span class="label">湿度:</span>
+                            <span id="humidity">--%</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">风速:</span>
+                            <span id="windSpeed">-- km/h</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">体感温度:</span>
+                            <span id="feelsLike">--°C</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="loading" id="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>正在查询天气信息...</p>
+                </div>
+                
+                <div class="error" id="error" style="display: none;">
+                    <p>查询失败，请检查城市名称或网络连接</p>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="js/weather.js"></script>
+</body>
+</html>
